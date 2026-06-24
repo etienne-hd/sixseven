@@ -11,3 +11,13 @@ inb:
     xor eax, eax
     in al, dx
     ret
+
+global asm_sti
+asm_sti:
+    sti
+    ret
+
+global asm_hlt
+asm_hlt:
+    hlt
+    ret
