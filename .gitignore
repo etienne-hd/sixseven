@@ -1,2 +1,4 @@
 .build/
 kfs.iso
+compile_commands.json
+.cache/
