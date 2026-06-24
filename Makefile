@@ -15,12 +15,13 @@ LD_FLAGS := $(LIBC)
 
 # Source
 C_SRCS := source/kernel.c \
-	source/keyboard.c \
 	source/utils/queue.c \
 	source/vga/screen.c \
 	source/vga/cursor.c \
 	source/idt/idt.c \
-	source/idt/handler/keyboard.c
+	source/idt/handler/keyboard.c \
+	source/devices/keyboard/keyboard.c \
+	source/devices/keyboard/layout/qwerty.c
 
 ASM_SRCS := source/boot.asm \
 	source/cpu.asm \
