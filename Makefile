@@ -10,7 +10,9 @@ CFLAGS := -m32 -fno-builtin -fno-stack-protector -nostdlib -nodefaultlibs
 ASMFLAGS := -f elf32
 
 # Source
-C_SRCS := source/kernel.c
+C_SRCS := source/kernel.c \
+	source/vga/screen.c \
+	source/vga/cursor.c
 
 ASM_SRCS := source/boot.asm \
 	source/cpu.asm
