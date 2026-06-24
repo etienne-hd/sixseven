@@ -1,8 +1,11 @@
 #include "idt.h"
 #include "cpu.h"
+#include "queue.h"
+#include "keyboard.h"
 
 void idt_keyboard_handler(void)
 {
-	// uint8 scancode = inb(0x60);
+	uint8 scancode = inb(0x60);
+	queue_push(&keyboard_queue, scancode); 
 	outb(0x20, 0x20); // EOI
 }
