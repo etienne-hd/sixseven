@@ -3,6 +3,7 @@
 # include "types.h"
 # define VGA_WIDTH 80
 # define VGA_HEIGHT 25
+# define VGA_POS(x, y) (y * VGA_WIDTH + x)
 
 // Color
 # define VGA_BLACK 0
@@ -23,8 +24,14 @@
 # define VGA_WHITE 15
 
 // Screen
-uint8_t vga_pack(uint8_t foreground, uint8_t background);
-void vga_put_string(const char *string, uint8_t color, uint32_t position);
+uint8 vga_pack(uint8 foreground, uint8 background);
+void vga_put_string(const char *string, uint8 color, uint32 position);
 void vga_clear(void);
+
+// Cursor
+void vga_set_cursor(uint32 position);
+uint16 vga_get_cursor(void);
+void vga_enable_cursor(uint8 cursor_start, uint8 cursor_end);
+void vga_disable_cursor(void);
 
 #endif
