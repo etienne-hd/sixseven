@@ -1,6 +1,6 @@
 #ifndef KEYBOARD_H
 # define KEYBOARD_H
-# include "queue.h"
+# include "utils/queue.h"
 
 extern t_queue keyboard_queue;
 extern u8 keyboard_state[0b01111111];

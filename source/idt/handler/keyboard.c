@@ -1,6 +1,6 @@
 #include "idt.h"
 #include "cpu.h"
-#include "queue.h"
+#include "utils/queue.h"
 #include "devices/keyboard/keyboard.h"
 
 void idt_keyboard_handler(void)

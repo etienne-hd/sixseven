@@ -1,5 +1,5 @@
 #include "devices/keyboard/keyboard.h"
-#include "queue.h"
+#include "utils/queue.h"
 #include "types.h"
 
 t_queue keyboard_queue;

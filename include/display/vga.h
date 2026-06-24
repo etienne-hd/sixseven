@@ -4,6 +4,7 @@
 # define VGA_WIDTH 80
 # define VGA_HEIGHT 25
 # define VGA_POS(x, y) (y * VGA_WIDTH + x)
+# define VGA_PACK(fg, bg) (((bg & 0x0F) << 4) | (fg & 0x0F))
 
 // Color
 # define VGA_BLACK 0
@@ -24,7 +25,6 @@
 # define VGA_WHITE 15
 
 // Screen
-u8 vga_pack(u8 foreground, u8 background);
 void vga_put_char(char c, u8 color, i32 position);
 void vga_put_string(const char *string, u8 color, i32 position);
 void vga_clear(void);

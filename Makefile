@@ -30,8 +30,7 @@ ASM_SRCS := source/boot.asm \
 
 # Include
 INCLUDES := include/ \
-	library/libc/include \
-	include/utils
+	library/libc/include
 INCLUDES := $(addprefix -I, $(INCLUDES))
 
 # Config
