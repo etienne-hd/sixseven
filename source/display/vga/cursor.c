@@ -1,26 +1,26 @@
 #include "cpu.h"
 #include "display/vga.h"
 
-void vga_set_cursor(uint32 position)
+void vga_set_cursor(i32 position)
 {
 	outb(0x3D4, 0x0F);
-	outb(0x3D5, (uint8)(position & 0xFF));
+	outb(0x3D5, (u8)(position & 0xFF));
 	outb(0x3D4, 0x0E);
-	outb(0x3D5, (uint8)((position >> 8) & 0xFF));
+	outb(0x3D5, (u8)((position >> 8) & 0xFF));
 }
 
-uint16 vga_get_cursor(void)
+u16 vga_get_cursor(void)
 {
-	uint16 pos = 0;
+	u16 pos = 0;
 
 	outb(0x3D4, 0x0F);
 	pos |= inb(0x3D5);
 	outb (0x3D4, 0x0E);
-	pos |= ((uint16)inb(0x3D5)) << 8;
+	pos |= ((u16)inb(0x3D5)) << 8;
 	return pos;
 }
 
-void vga_enable_cursor(uint8 cursor_start, uint8 cursor_end)
+void vga_enable_cursor(u8 cursor_start, u8 cursor_end)
 {
 	outb(0x3D4, 0x0A);
 	outb(0x3D5, (inb(0x3D5) & 0xC0) | cursor_start);

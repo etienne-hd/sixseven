@@ -1,6 +1,6 @@
 #include "devices/keyboard/layout/qwerty.h"
 
-uint8 layout_qwerty(uint8 keycode)
+u8 layout_qwerty(u8 keycode)
 {
 	switch (keycode) {
 		case KEY_Q: return 'q'; case KEY_W: return 'w'; case KEY_E: return 'e';

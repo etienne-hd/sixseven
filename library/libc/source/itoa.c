@@ -1,10 +1,10 @@
 #include "libc.h"
 
-const int8 *itoa(int32 value)
+const i8 *itoa(i32 value)
 {
-	static int8 buffer[12];
-	uint8 is_neg = value < 0;
-	uint8 i = sizeof(buffer) / sizeof(uint8) - 2;
+	static i8 buffer[12];
+	u8 is_neg = value < 0;
+	u8 i = sizeof(buffer) / sizeof(u8) - 2;
 
 	if (is_neg)
 		value *= -1;

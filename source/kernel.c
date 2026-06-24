@@ -10,9 +10,9 @@ void kmain(void)
 	idt_init();
 	vga_disable_cursor();
 	vga_clear();
-	uint32 pos = 0;
-	uint8 key;
-	uint8 translated_key;
+	i32 pos = 0;
+	u8 key;
+	u8 translated_key;
 	while (1)
 	{
 		key = keyboard_get();

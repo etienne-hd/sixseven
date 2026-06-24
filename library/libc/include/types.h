@@ -1,11 +1,11 @@
 #ifndef TYPES_H
 # define TYPES_H
 
-typedef unsigned char uint8;
-typedef char int8;
-typedef unsigned short uint16;
-typedef short int16;
-typedef unsigned int uint32;
-typedef int int32;
+typedef unsigned char u8;
+typedef char i8;
+typedef unsigned short u16;
+typedef short i16;
+typedef unsigned int i32;
+typedef int u32;
 
 #endif

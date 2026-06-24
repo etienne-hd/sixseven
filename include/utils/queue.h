@@ -6,13 +6,13 @@
 
 typedef struct s_queue
 {
-	uint8 buffer[QUEUE_SIZE];
-	uint8 cursor;
-	uint8 end;
+	u8 buffer[QUEUE_SIZE];
+	u8 cursor;
+	u8 end;
 } t_queue;
 
-void queue_push(t_queue *queue, uint8 value);
-uint8 queue_pull(t_queue *queue);
-uint8 queue_size(t_queue *queue);
+void queue_push(t_queue *queue, u8 value);
+u8 queue_pull(t_queue *queue);
+u8 queue_size(t_queue *queue);
 
 #endif

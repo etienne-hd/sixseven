@@ -24,15 +24,15 @@
 # define VGA_WHITE 15
 
 // Screen
-uint8 vga_pack(uint8 foreground, uint8 background);
-void vga_put_char(char c, uint8 color, uint32 position);
-void vga_put_string(const char *string, uint8 color, uint32 position);
+u8 vga_pack(u8 foreground, u8 background);
+void vga_put_char(char c, u8 color, i32 position);
+void vga_put_string(const char *string, u8 color, i32 position);
 void vga_clear(void);
 
 // Cursor
-void vga_set_cursor(uint32 position);
-uint16 vga_get_cursor(void);
-void vga_enable_cursor(uint8 cursor_start, uint8 cursor_end);
+void vga_set_cursor(i32 position);
+u16 vga_get_cursor(void);
+void vga_enable_cursor(u8 cursor_start, u8 cursor_end);
 void vga_disable_cursor(void);
 
 #endif

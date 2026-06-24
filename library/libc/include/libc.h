@@ -2,7 +2,7 @@
 # define LIBC_H
 # include "types.h"
 
-uint32 strlen(const char *string);
-const int8 *itoa(int32 value);
+i32 strlen(const char *string);
+const i8 *itoa(i32 value);
 
 #endif

@@ -1,8 +1,8 @@
 #include "libc.h"
 
-uint32 strlen(const char *string)
+i32 strlen(const char *string)
 {
-	uint32 i = 0;
+	i32 i = 0;
 
 	while (string[i])
 		i++;

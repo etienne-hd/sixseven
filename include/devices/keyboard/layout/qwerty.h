@@ -31,6 +31,6 @@ enum qwerty_keymaps {
 	KEY_PAGE_DOWN = 0x51, KEY_PAGE_UP = 0x49, KEY_DELETE = 0x53
 };
 
-uint8 layout_qwerty(uint8 keycode);
+u8 layout_qwerty(u8 keycode);
 
 #endif

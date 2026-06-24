@@ -4,10 +4,10 @@
 static struct Idt_Entry idt_table[256];
 static struct IDTR idtr;
 
-static void load_idt_entry(int isr_number, uint32 func, int16 selector, uint8 flags)
+static void load_idt_entry(int isr_number, i32 func, i16 selector, u8 flags)
 {
-	idt_table[isr_number].offset_lowerbits = (uint16)(func & 0xFFFF);
-	idt_table[isr_number].offset_higherbits = (uint16)((func >> 16) & 0xFFFF);
+	idt_table[isr_number].offset_lowerbits = (u16)(func & 0xFFFF);
+	idt_table[isr_number].offset_higherbits = (u16)((func >> 16) & 0xFFFF);
 	idt_table[isr_number].selector = selector;
 	idt_table[isr_number].flags = flags;
 	idt_table[isr_number].zero = 0;
@@ -15,8 +15,8 @@ static void load_idt_entry(int isr_number, uint32 func, int16 selector, uint8 fl
 
 static void initialize_idt_pointer(void)
 {
-	idtr.limit = (uint16)((sizeof(struct Idt_Entry) * 256) - 1);
-	idtr.base = (uint32)idt_table;
+	idtr.limit = (u16)((sizeof(struct Idt_Entry) * 256) - 1);
+	idtr.base = (i32)idt_table;
 }
 
 static void initialize_pic(void)
@@ -51,8 +51,8 @@ extern void keyboard_handler_stub(void);
 void idt_init(void)
 {
 	initialize_idt_pointer();
-	load_idt_entry(0x21, (uint32)keyboard_handler_stub, 0x08, 0x8E);
-	idt_load((uint32)&idtr);
+	load_idt_entry(0x21, (i32)keyboard_handler_stub, 0x08, 0x8E);
+	idt_load((i32)&idtr);
 	initialize_pic();
 	asm_sti();
 }

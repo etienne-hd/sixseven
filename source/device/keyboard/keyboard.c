@@ -3,9 +3,9 @@
 #include "types.h"
 
 t_queue keyboard_queue;
-uint8 keyboard_state[0b01111111];
+u8 keyboard_state[0b01111111];
 
-uint8 keyboard_get(void)
+u8 keyboard_get(void)
 {
 	if (queue_size(&keyboard_queue) == 0)
 		return (0);
