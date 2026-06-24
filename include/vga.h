@@ -25,6 +25,7 @@
 
 // Screen
 uint8 vga_pack(uint8 foreground, uint8 background);
+void vga_put_char(char c, uint8 color, uint32 position);
 void vga_put_string(const char *string, uint8 color, uint32 position);
 void vga_clear(void);
 
