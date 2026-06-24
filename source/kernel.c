@@ -2,8 +2,8 @@
 #include "idt.h"
 #include "devices/keyboard/keyboard.h"
 #include "devices/keyboard/layout/qwerty.h"
+#include "display/vga.h"
 #include "types.h"
-#include "vga.h"
 
 void kmain(void)
 {

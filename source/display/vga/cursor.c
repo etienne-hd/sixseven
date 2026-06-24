@@ -1,5 +1,5 @@
 #include "cpu.h"
-#include "vga.h"
+#include "display/vga.h"
 
 void vga_set_cursor(uint32 position)
 {
