@@ -1,8 +1,9 @@
-unsigned short *SCREEN_BUFFER = (unsigned short *)0xB8000;
+#include "vga.h"
 
 void kmain(void)
 {
-	SCREEN_BUFFER[0] = 8 << 8 | '6';
-	SCREEN_BUFFER[1] = 8 << 8 | '7';
+	vga_disable_cursor();
+	vga_clear();
+	vga_put_string("Hello, World!", vga_pack(VGA_WHITE, VGA_BLACK), VGA_POS(0, 0));
 	while (1) {}
 }
