@@ -3,6 +3,7 @@
 #include "devices/keyboard/keyboard.h"
 #include "devices/keyboard/layout/qwerty.h"
 #include "display/vga.h"
+#include "shell.h"
 #include "types.h"
 
 void kmain(void)
@@ -10,18 +11,5 @@ void kmain(void)
 	idt_init();
 	vga_disable_cursor();
 	vga_clear();
-	i32 pos = 0;
-	u8 key;
-	u8 translated_key;
-	while (1)
-	{
-		key = keyboard_get();
-		if (key)
-		{
-			if (!(key & 0b10000000) && (translated_key = layout_qwerty(key)))
-				vga_put_char(translated_key, vga_pack(VGA_BLACK, VGA_WHITE), pos++);
-		}
-		else
-			asm_hlt();
-	}
+	shell();
 }
