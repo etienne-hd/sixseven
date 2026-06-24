@@ -1,6 +1,9 @@
 NAME := kfs.iso
 KERNEL := kernel.bin
 
+# Libraries
+LIBC := library/libc/libc.a
+
 # Compilers
 CC := gcc
 ASM := nasm
@@ -8,17 +11,26 @@ ASM := nasm
 # Flags
 CFLAGS := -m32 -fno-builtin -fno-stack-protector -nostdlib -nodefaultlibs
 ASMFLAGS := -f elf32
+LD_FLAGS := $(LIBC)
 
 # Source
 C_SRCS := source/kernel.c \
+	source/keyboard.c \
+	source/utils/queue.c \
 	source/vga/screen.c \
-	source/vga/cursor.c
+	source/vga/cursor.c \
+	source/idt/idt.c \
+	source/idt/handler/keyboard.c
 
 ASM_SRCS := source/boot.asm \
-	source/cpu.asm
+	source/cpu.asm \
+	source/idt/idt.asm \
+	source/idt/handler/handler.asm
 
 # Include
-INCLUDES := include/
+INCLUDES := include/ \
+	library/libc/include \
+	include/utils
 INCLUDES := $(addprefix -I, $(INCLUDES))
 
 # Config
@@ -29,13 +41,13 @@ BUILD_DIR := .build
 
 # Objects
 OBJ_DIR := $(BUILD_DIR)/obj
-C_OBJS := $(C_SRCS:%.c=$(OBJ_DIR)/%.o)
-ASM_OBJS := $(ASM_SRCS:%.asm=$(OBJ_DIR)/%.o)
+C_OBJS := $(C_SRCS:%.c=$(OBJ_DIR)/%_c.o)
+ASM_OBJS := $(ASM_SRCS:%.asm=$(OBJ_DIR)/%_asm.o)
 
 all: $(NAME)
 
-$(NAME): $(C_OBJS) $(ASM_OBJS)
-	@ld -m elf_i386 -T $(LINKER) -o $(BUILD_DIR)/$(KERNEL) $(C_OBJS) $(ASM_OBJS)
+$(NAME): $(C_OBJS) $(ASM_OBJS) $(LIBC)
+	@ld -m elf_i386 -T $(LINKER) -o $(BUILD_DIR)/$(KERNEL) $(C_OBJS) $(ASM_OBJS) $(LD_FLAGS)
 	@mkdir -p $(BUILD_DIR)/iso/boot/grub
 	@cp $(BUILD_DIR)/$(KERNEL) $(BUILD_DIR)/iso/boot/
 	@cp $(GRUB_CFG) $(BUILD_DIR)/iso/boot/grub/
@@ -44,25 +56,30 @@ $(NAME): $(C_OBJS) $(ASM_OBJS)
 $(BUILD_DIR):
 	@mkdir -p $(BUILD_DIR)
 
-$(OBJ_DIR)/%.o: %.c
+$(OBJ_DIR)/%_c.o: %.c
 	@mkdir -p $(dir $@)
 	@echo Compiling $@
 	@$(CC) $(CFLAGS) $(INCLUDES) -c $< -o $@
 
-$(OBJ_DIR)/%.o: %.asm
+$(OBJ_DIR)/%_asm.o: %.asm
 	@mkdir -p $(dir $@)
 	@echo Compiling $@
 	@$(ASM) $(ASMFLAGS) $< -o $@
+
+$(LIBC):
+	$(MAKE) -C library/libc
 
 re: fclean all
 
 fclean: clean
 	@echo Removed $(NAME)
 	@rm -rf $(NAME)
+	@$(MAKE) -C library/libc fclean
 
 clean:
 	@echo Removed $(BUILD_DIR)
 	@rm -rf $(BUILD_DIR)
+	@$(MAKE) -C library/libc clean
 
 run: $(NAME)
 	@qemu-system-i386 -serial stdio --kernel $(BUILD_DIR)/$(KERNEL)
