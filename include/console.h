@@ -2,6 +2,15 @@
 # define CONSOLE_H
 # include "types.h"
 
+# define INPUT_SIZE 255
+
 void console(void);
+
+// Display
+void console_putchar(char c, u8 color);
+void console_putstr(const char *s, u8 color);
+void console_clear(void);
+void console_prompt(void);
+const char *console_get_input(void);
 
 #endif
