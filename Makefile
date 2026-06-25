@@ -15,7 +15,7 @@ LD_FLAGS := $(LIBC)
 
 # Source
 C_SRCS := source/kernel.c \
-	source/shell.c \
+	source/console.c \
 	source/utils/queue.c \
 	source/display/vga/screen.c \
 	source/display/vga/cursor.c \
