@@ -42,15 +42,17 @@ static void initialize_pic(void)
 	outb(0xA1, 0x01);
 	/* Initialization finished */
 
-    outb(0x21, 0b11111101); // IRQ1
+    outb(0x21, 0b11111100);
     outb(0xA1, 0xFF);
 }
 
+extern void timer_handler_stub(void);
 extern void keyboard_handler_stub(void);
 
 void idt_init(void)
 {
 	initialize_idt_pointer();
+	load_idt_entry(0x20, (i32)timer_handler_stub, 0x08, 0x8E);
 	load_idt_entry(0x21, (i32)keyboard_handler_stub, 0x08, 0x8E);
 	idt_load((i32)&idtr);
 	initialize_pic();

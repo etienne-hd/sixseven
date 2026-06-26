@@ -15,6 +15,7 @@ LD_FLAGS := $(LIBC)
 
 # Source
 C_SRCS := source/kernel.c \
+	source/timer.c \
 	source/console/console.c \
 	source/console/display.c \
 	source/console/command/clear.c \
@@ -23,6 +24,7 @@ C_SRCS := source/kernel.c \
 	source/display/vga/screen.c \
 	source/display/vga/cursor.c \
 	source/idt/idt.c \
+	source/idt/handler/timer.c \
 	source/idt/handler/keyboard.c \
 	source/device/keyboard/keyboard.c \
 	source/device/keyboard/layout/qwerty.c
