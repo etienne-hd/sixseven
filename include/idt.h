@@ -2,7 +2,7 @@
 # define IDT_H
 # include "types.h"
 
-struct Idt_Entry
+struct idt_entry
 {
 	u16 offset_lowerbits;
 	u16 selector;
@@ -11,7 +11,7 @@ struct Idt_Entry
 	u16 offset_higherbits;
 } __attribute__((packed));
 
-struct IDTR
+struct idtr
 {
 	u16 limit;
 	i32 base;

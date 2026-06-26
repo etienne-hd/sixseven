@@ -1,8 +1,8 @@
 #include "idt.h"
 #include "cpu.h"
 
-static struct Idt_Entry idt_table[256];
-static struct IDTR idtr;
+static struct idt_entry idt_table[256];
+static struct idtr idtr;
 
 static void load_idt_entry(int isr_number, i32 func, i16 selector, u8 flags)
 {
@@ -15,7 +15,7 @@ static void load_idt_entry(int isr_number, i32 func, i16 selector, u8 flags)
 
 static void initialize_idt_pointer(void)
 {
-	idtr.limit = (u16)((sizeof(struct Idt_Entry) * 256) - 1);
+	idtr.limit = (u16)((sizeof(struct idt_entry) * 256) - 1);
 	idtr.base = (i32)idt_table;
 }
 
