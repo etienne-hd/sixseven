@@ -1,6 +1,7 @@
 #include "display/vga.h"
+#include "libc.h"
 
-static u16 *VGA_BUFFER = (u16 *)0xB8000;
+u16 *VGA_BUFFER = (u16 *)0xB8000;
 
 void vga_put_char(char c, u8 color, i32 position)
 {
@@ -15,6 +16,5 @@ void vga_put_string(const char *string, u8 color, i32 position)
 
 void vga_clear(void)
 {
-	for (i32 i = 0; i < VGA_WIDTH * VGA_HEIGHT; i++)
-		VGA_BUFFER[i] = VGA_PACK(VGA_WHITE, VGA_BLACK) << 8 | ' ';
+	memset(VGA_BUFFER, 0, VGA_WIDTH * VGA_HEIGHT * 2);
 }
