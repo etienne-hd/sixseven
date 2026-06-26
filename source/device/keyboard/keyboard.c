@@ -1,4 +1,4 @@
-#include "devices/keyboard/keyboard.h"
+#include "device/keyboard/keyboard.h"
 #include "utils/queue.h"
 #include "types.h"
 

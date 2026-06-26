@@ -1,4 +1,4 @@
-#include "devices/keyboard/layout/qwerty.h"
+#include "device/keyboard/layout/qwerty.h"
 
 u8 layout_qwerty(u8 keycode)
 {
