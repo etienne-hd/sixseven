@@ -13,4 +13,7 @@ void console_clear(void);
 void console_prompt(void);
 const char *console_get_input(void);
 
+// Commands
+void console_cmd_clear(void);
+
 #endif

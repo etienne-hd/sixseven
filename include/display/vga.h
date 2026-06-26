@@ -24,6 +24,8 @@
 # define VGA_YELLOW 14
 # define VGA_WHITE 15
 
+extern u16 *VGA_BUFFER;
+
 // Screen
 void vga_put_char(char c, u8 color, i32 position);
 void vga_put_string(const char *string, u8 color, i32 position);

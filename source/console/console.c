@@ -1,9 +1,17 @@
 #include "console.h"
 #include "cpu.h"
-
+#include "display/vga.h"
+#include "libc.h"
 
 void console(void)
 {
+	const char *commands[] = {
+		"clear"
+	};
+	void (*commands_handler[])(void) = {
+		console_cmd_clear
+	};
+	
 	const char *input;
 
 	console_clear();
@@ -11,5 +19,18 @@ void console(void)
 	{
 		console_prompt();
 		input = console_get_input();
+		if (input[0] == 0)
+			continue;
+		console_putchar('\n', VGA_PACK(VGA_WHITE, VGA_BLACK));
+		for (u32 i = 0; i < sizeof(commands) / sizeof(char *); i++)
+		{
+			if (strcmp(commands[i], input) == 0)
+			{
+				commands_handler[i]();
+				goto for_end;
+			}
+		}
+		console_putstr("Command not found!", VGA_PACK(VGA_LIGHT_RED, VGA_BLACK));
+	for_end:
 	}
 }
