@@ -9,7 +9,9 @@ INC_DIR = include/
 INCLUDE = $(INC_DIR)libc.h
 SOURCE = $(SRC_DIR)strlen.c \
 	$(SRC_DIR)itoa.c \
-	$(SRC_DIR)strcmp.c
+	$(SRC_DIR)strcmp.c \
+	$(SRC_DIR)memcpy.c \
+	$(SRC_DIR)memset.c
 
 OBJS = $(SOURCE:$(SRC_DIR)%.c=$(OBJ_DIR)%.o)
 
