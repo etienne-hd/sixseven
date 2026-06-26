@@ -1,15 +1,16 @@
 #include "console.h"
-#include "cpu.h"
 #include "display/vga.h"
 #include "libc.h"
 
 void console(void)
 {
 	const char *commands[] = {
-		"clear"
+		"clear",
+		"shutdown"
 	};
 	void (*commands_handler[])(void) = {
-		console_cmd_clear
+		console_cmd_clear,
+		console_cmd_shutdown
 	};
 	
 	const char *input;

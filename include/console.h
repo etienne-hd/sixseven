@@ -15,5 +15,6 @@ const char *console_get_input(void);
 
 // Commands
 void console_cmd_clear(void);
+void console_cmd_shutdown(void);
 
 #endif

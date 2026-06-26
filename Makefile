@@ -18,6 +18,7 @@ C_SRCS := source/kernel.c \
 	source/console/console.c \
 	source/console/display.c \
 	source/console/command/clear.c \
+	source/console/command/shutdown.c \
 	source/utils/queue.c \
 	source/display/vga/screen.c \
 	source/display/vga/cursor.c \
