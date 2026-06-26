@@ -5,11 +5,13 @@
 void console(void)
 {
 	const char *commands[] = {
+		"help",
 		"clear",
 		"shutdown",
 		"time"
 	};
 	void (*commands_handler[])(void) = {
+		console_cmd_help,
 		console_cmd_clear,
 		console_cmd_shutdown,
 		console_cmd_time
@@ -34,6 +36,7 @@ void console(void)
 			}
 		}
 		console_putstr("Command not found!", VGA_PACK(VGA_LIGHT_RED, VGA_BLACK));
+		console_putstr(" (help to see available commands)", VGA_PACK(VGA_RED, VGA_BLACK));
 	for_end:
 	}
 }

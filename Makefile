@@ -18,6 +18,7 @@ C_SRCS := source/kernel.c \
 	source/timer.c \
 	source/console/console.c \
 	source/console/display.c \
+	source/console/command/help.c \
 	source/console/command/clear.c \
 	source/console/command/shutdown.c \
 	source/console/command/time.c \

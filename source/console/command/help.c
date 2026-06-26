@@ -1,0 +1,14 @@
+#include "console.h"
+#include "display/vga.h"
+
+void console_cmd_help(void)
+{
+	console_putstr("help", VGA_PACK(VGA_BLACK, VGA_WHITE));
+	console_putstr(" : show this help text\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr("clear", VGA_PACK(VGA_BLACK, VGA_WHITE));
+	console_putstr(" : clear the console screen\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr("shutdown", VGA_PACK(VGA_BLACK, VGA_WHITE));
+	console_putstr(" : shutdown computer\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr("time", VGA_PACK(VGA_BLACK, VGA_WHITE));
+	console_putstr(" : show timer value (tick, second(s) and more)", VGA_PACK(VGA_WHITE, VGA_BLACK));
+}
