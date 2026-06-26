@@ -56,5 +56,5 @@ void idt_init(void)
 	load_idt_entry(0x21, (i32)keyboard_handler_stub, 0x08, 0x8E);
 	idt_load((i32)&idtr);
 	initialize_pic();
-	asm_sti();
+	cpu_sti();
 }

@@ -26,12 +26,12 @@ inw:
     in ax, dx
     ret
 
-global asm_sti
-asm_sti:
+global cpu_sti
+cpu_sti:
     sti
     ret
 
-global asm_hlt
-asm_hlt:
+global cpu_hlt
+cpu_hlt:
     hlt
     ret

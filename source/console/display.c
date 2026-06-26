@@ -84,7 +84,7 @@ const char *console_get_input(void)
 			vga_set_cursor(VGA_POS(pos[0], pos[1]));
 		}
 		vga_put_char(0, VGA_PACK(VGA_WHITE, VGA_BLACK), VGA_POS(pos[0], pos[1]));
-		asm_hlt();
+		cpu_hlt();
 	}
 
 loop_end:
