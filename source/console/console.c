@@ -6,11 +6,13 @@ void console(void)
 {
 	const char *commands[] = {
 		"clear",
-		"shutdown"
+		"shutdown",
+		"time"
 	};
 	void (*commands_handler[])(void) = {
 		console_cmd_clear,
-		console_cmd_shutdown
+		console_cmd_shutdown,
+		console_cmd_time
 	};
 	
 	const char *input;
