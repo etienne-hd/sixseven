@@ -42,7 +42,7 @@ static void initialize_pic(void)
 	outb(0xA1, 0x01);
 	/* Initialization finished */
 
-    outb(0x21, 0b11111100);
+    outb(0x21, 0);
     outb(0xA1, 0xFF);
 }
 
