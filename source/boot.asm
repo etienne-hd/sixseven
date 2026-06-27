@@ -20,17 +20,6 @@ _start:
     cli
     mov esp, stack_space + 65536
 
-    lgdt [gdt_ptr]
-    jmp 0x08:flush_now
-
-flush_now:
-    mov ax, 0x10
-    mov ds, ax
-    mov es, ax
-    mov fs, ax
-    mov gs, ax
-    mov ss, ax
-
     call kmain
 
 kernel_loop:
