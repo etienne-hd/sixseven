@@ -9,13 +9,19 @@ void console(void)
 		"clear",
 		"shutdown",
 		"time",
-		"sixseven"
+		"stack",
+		"ascii",
+		"sixseven",
+		"67"
 	};
 	void (*commands_handler[])(void) = {
 		console_cmd_help,
 		console_cmd_clear,
 		console_cmd_shutdown,
 		console_cmd_time,
+		console_cmd_stack,
+		console_cmd_ascii,
+		console_cmd_sixseven,
 		console_cmd_sixseven
 	};
 	

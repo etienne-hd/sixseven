@@ -18,6 +18,8 @@ void console_cmd_help(void);
 void console_cmd_clear(void);
 void console_cmd_shutdown(void);
 void console_cmd_time(void);
+void console_cmd_stack(void);
+void console_cmd_ascii(void);
 void console_cmd_sixseven(void);
 
 #endif
