@@ -95,7 +95,10 @@ loop_end:
 
 void console_prompt(void)
 {
-	console_putstr("\n>", VGA_PACK(VGA_LIGHT_RED, VGA_BLACK));
+	if (pos[0] != 0)
+		console_putstr("\n>", VGA_PACK(VGA_LIGHT_RED, VGA_BLACK));
+	else
+		console_putstr(">", VGA_PACK(VGA_LIGHT_RED, VGA_BLACK));
 	console_putstr(" ", VGA_PACK(VGA_WHITE, VGA_BLACK));
 }
 
@@ -107,5 +110,5 @@ void console_clear(void)
 	console_putstr(".dP\"Y8 88 Yb  dP .dP\"Y8 888888 Yb    dP 888888 88b 88\n", VGA_PACK(VGA_LIGHT_GREEN, VGA_BLACK));
 	console_putstr("`Ybo.\" 88  YbdP  `Ybo.\" 88__    Yb  dP  88__   88Yb88\n", VGA_PACK(VGA_LIGHT_GREEN, VGA_BLACK));
 	console_putstr("o.`Y8b 88  dPYb  o.`Y8b 88\"\"     YbdP   88\"\"   88 Y88\n", VGA_PACK(VGA_LIGHT_GREEN, VGA_BLACK));
-	console_putstr("8bodP' 88 dP  Yb 8bodP' 888888    YP    888888 88  Y8\n", VGA_PACK(VGA_LIGHT_GREEN, VGA_BLACK));
+	console_putstr("8bodP' 88 dP  Yb 8bodP' 888888    YP    888888 88  Y8\n\n", VGA_PACK(VGA_LIGHT_GREEN, VGA_BLACK));
 }
