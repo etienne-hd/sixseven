@@ -8,13 +8,15 @@ void console(void)
 		"help",
 		"clear",
 		"shutdown",
-		"time"
+		"time",
+		"sixseven"
 	};
 	void (*commands_handler[])(void) = {
 		console_cmd_help,
 		console_cmd_clear,
 		console_cmd_shutdown,
-		console_cmd_time
+		console_cmd_time,
+		console_cmd_sixseven
 	};
 	
 	const char *input;
