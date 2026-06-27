@@ -26,6 +26,7 @@ C_SRCS := source/kernel.c \
 	source/utils/queue.c \
 	source/display/vga/screen.c \
 	source/display/vga/cursor.c \
+	source/gdt/gdt.c \
 	source/idt/idt.c \
 	source/idt/handler/timer.c \
 	source/idt/handler/keyboard.c \
@@ -34,6 +35,7 @@ C_SRCS := source/kernel.c \
 
 ASM_SRCS := source/boot.asm \
 	source/cpu.asm \
+	source/gdt/gdt.asm \
 	source/idt/idt.asm \
 	source/idt/handler/handler.asm
 
