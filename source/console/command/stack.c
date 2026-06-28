@@ -2,7 +2,7 @@
 #include "display/vga.h"
 #include "libc.h"
 
-void console_cmd_stack(void)
+inline void console_cmd_stack(void)
 {
     u32 *sp;
 
