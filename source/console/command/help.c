@@ -10,5 +10,7 @@ void console_cmd_help(void)
 	console_putstr("shutdown", VGA_PACK(VGA_BLACK, VGA_WHITE));
 	console_putstr(" : shutdown computer\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
 	console_putstr("time", VGA_PACK(VGA_BLACK, VGA_WHITE));
-	console_putstr(" : show timer value (tick, second(s) and more)", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr(" : show timer value (tick, second(s) and more)\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr("ascii", VGA_PACK(VGA_BLACK, VGA_WHITE));
+	console_putstr(" : show ascii", VGA_PACK(VGA_WHITE, VGA_BLACK));
 }
