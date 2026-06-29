@@ -32,14 +32,17 @@ void console(void)
 	{
 		console_prompt();
 		input = console_get_input();
-		if (input[0] == 0)
+		if (!input || input[0] == 0)
 			continue;
 		console_putchar('\n', VGA_PACK(VGA_WHITE, VGA_BLACK));
 		for (u32 i = 0; i < sizeof(commands) / sizeof(char *); i++)
 		{
 			if (strcmp(commands[i], input) == 0)
 			{
+				console_keyboard_unregister();
 				commands_handler[i]();
+				if (console_keyboard_register())
+					return ;
 				goto for_end;
 			}
 		}
