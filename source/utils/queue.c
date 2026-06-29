@@ -1,6 +1,6 @@
 #include "utils/queue.h"
 
-void queue_push(t_queue *queue, u8 value)
+void queue_push(t_queue *queue, u32 value)
 {
 	queue->buffer[queue->end] = value;
 	queue->end = (queue->end + 1) % QUEUE_SIZE;
@@ -8,9 +8,9 @@ void queue_push(t_queue *queue, u8 value)
 		queue->cursor = (queue->cursor + 1) % QUEUE_SIZE;
 }
 
-u8 queue_pull(t_queue *queue)
+u32 queue_pull(t_queue *queue)
 {
-	u8 value;
+	u32 value;
 
 	value = queue->buffer[queue->cursor];
 	queue->cursor = (queue->cursor + 1) % QUEUE_SIZE;
