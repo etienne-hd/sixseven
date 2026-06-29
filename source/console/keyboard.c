@@ -6,7 +6,7 @@
 t_queue console_keyboard;
 static u16 keyboard_callback_event_id = 0b10000000;
 static u8 keymaps[0b01111111];
-static enum keyboard_keys (*layout)(u8, u8 *) = layout_qwerty;
+enum keyboard_keys (*console_layout)(u8, u8 *) = layout_qwerty;
 
 static void console_keyboard_handler(enum idt_event event)
 {
@@ -17,7 +17,7 @@ static void console_keyboard_handler(enum idt_event event)
 	keymaps[keycode & 0b01111111] = (keycode & 0b10000000) == 0;
 	if ((keycode & 0b10000000) == 0)
 	{
-		key = layout(keycode, keymaps);
+		key = console_layout(keycode, keymaps);
 		if (key)
 			queue_push(&console_keyboard, key);
 	}

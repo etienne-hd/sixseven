@@ -27,6 +27,7 @@ void console(void)
 	if (console_keyboard_register())
 		return ;
 	console_clear();
+	console_show_header();
 	while (1)
 	{
 		console_prompt();

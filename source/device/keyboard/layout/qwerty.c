@@ -1,13 +1,8 @@
 #include "device/keyboard/layout.h"
-#include "display/vga.h"
-
-// tmp
-#include "libc.h"
 
 enum keyboard_keys layout_qwerty(u8 keycode, u8 *keymaps)
 {
-	vga_put_string(itoa(keycode), VGA_PACK(VGA_RED, VGA_WHITE), 0);
-	if (keymaps[42])
+	if (keymaps && keymaps[42])
 	{
 		switch (keycode)
 		{

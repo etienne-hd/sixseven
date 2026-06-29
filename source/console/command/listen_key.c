@@ -1,25 +1,36 @@
 #include "console.h"
 #include "cpu.h"
+#include "device/keyboard/layout.h"
 #include "display/vga.h"
 #include "idt.h"
 #include "libc.h"
 
 static u8 is_running;
 static u8 esc_count;
+static u8 backspace_count;
 
 static void keyboard_handler(u32 keycode)
 {
+	enum keyboard_keys key;
+
 	if (keycode & 0b10000000)
 	{
-		if ((keycode & 0b01111111) == 1)
-			esc_count++;
-		else
-			esc_count = 0;
+		key = console_layout(keycode & 0b01111111, 0);
+		esc_count = key == KEY_ESCAPE ? esc_count + 1 : 0;
+		backspace_count = key == KEY_BACKSPACE ? backspace_count + 1 : 0;
 		if (esc_count == 2)
 		{
 			is_running = 0;
+			esc_count = 0;
 			return ;
 		}
+		else if (backspace_count == 2)
+		{
+			console_clear();
+			backspace_count = 0;
+			return ;
+		}
+
 		console_putstr("1", VGA_PACK(VGA_GREEN, VGA_BLACK));
 	}
 	else
