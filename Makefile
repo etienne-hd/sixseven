@@ -30,8 +30,8 @@ C_SRCS := source/kernel.c \
 	source/display/vga/cursor.c \
 	source/gdt/gdt.c \
 	source/idt/idt.c \
-	source/idt/handler/timer.c \
-	source/idt/handler/keyboard.c \
+	source/idt/handler.c \
+	source/idt/callback.c \
 	source/device/keyboard/keyboard.c \
 	source/device/keyboard/layout/qwerty.c
 
@@ -39,7 +39,7 @@ ASM_SRCS := source/boot.asm \
 	source/cpu.asm \
 	source/gdt/gdt.asm \
 	source/idt/idt.asm \
-	source/idt/handler/handler.asm
+	source/idt/handler.asm
 
 # Include
 INCLUDES := include/ \

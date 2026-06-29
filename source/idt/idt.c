@@ -1,7 +1,7 @@
 #include "idt.h"
 #include "cpu.h"
 
-static struct idt_entry idt_table[256];
+static struct idt_entry idt_table[IDT_SIZE];
 static struct idtr idtr;
 
 static void load_idt_entry(int isr_number, i32 func, i16 selector, u8 flags)
@@ -15,7 +15,7 @@ static void load_idt_entry(int isr_number, i32 func, i16 selector, u8 flags)
 
 static void initialize_idt_pointer(void)
 {
-	idtr.limit = (u16)((sizeof(struct idt_entry) * 256) - 1);
+	idtr.limit = (u16)((sizeof(struct idt_entry) * IDT_SIZE) - 1);
 	idtr.base = (i32)idt_table;
 }
 
@@ -46,14 +46,15 @@ static void initialize_pic(void)
     outb(0xA1, 0xFF);
 }
 
-extern void timer_handler_stub(void);
-extern void keyboard_handler_stub(void);
+extern void irq0_stub(void);
+extern void irq1_stub(void);
 
 void idt_init(void)
 {
+	isr_clear();
 	initialize_idt_pointer();
-	load_idt_entry(0x20, (i32)timer_handler_stub, 0x08, 0x8E);
-	load_idt_entry(0x21, (i32)keyboard_handler_stub, 0x08, 0x8E);
+	load_idt_entry(IDT_IRQ_SYSTEM_TIMER, (i32)irq0_stub, 0x08, 0x8E);
+	load_idt_entry(IDT_IRQ_KEYBOARD, (i32)irq1_stub, 0x08, 0x8E);
 	idt_load((i32)&idtr);
 	initialize_pic();
 	cpu_sti();
