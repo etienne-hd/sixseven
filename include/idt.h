@@ -7,7 +7,7 @@
 # define IDT_CALLBACK_EVENT_ID(event, index) (((event << 8 & 0xFF00) | (index & 0b01111111)) & 0xFFFF)
 # define IDT_CALLBACK_TYPE(event_id) (event_id >> 8 & 0xFF)
 # define IDT_CALLBACK_INDEX(event_id) (event_id & 0b01111111)
-# define IDT_CALLBACK_VALID(event_id) (event_id & 0b10000000) == 0
+# define IDT_CALLBACK_VALID(event_id) ((event_id & 0b10000000) == 0)
 # define IDT_CALLBACK_MAX 16
 # define IDT_SIZE 128
 
@@ -69,7 +69,7 @@ typedef void (*t_isr_callback)(enum idt_event);
 
 void isr_clear(void);
 void isr_call(enum idt_event event);
-u32 isr_register_callback(enum idt_event event, t_isr_callback callback);
-void isr_unregister_callback(u32 event_id);
+u16 isr_register_callback(enum idt_event event, t_isr_callback callback);
+void isr_unregister_callback(u16 event_id);
 
 #endif

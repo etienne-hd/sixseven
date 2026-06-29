@@ -18,7 +18,7 @@ void isr_call(enum idt_event event)
 	}
 }
 
-u32 isr_register_callback(enum idt_event event, t_isr_callback callback)
+u16 isr_register_callback(enum idt_event event, t_isr_callback callback)
 {
 	for (u32 i = 0; i < IDT_CALLBACK_MAX; i++)
 	{
@@ -31,7 +31,7 @@ u32 isr_register_callback(enum idt_event event, t_isr_callback callback)
 	return (0b10000000);
 }
 
-void isr_unregister_callback(u32 event_id)
+void isr_unregister_callback(u16 event_id)
 {
 	u8 event = IDT_CALLBACK_TYPE(event_id);
 	u8 index = IDT_CALLBACK_INDEX(event_id);

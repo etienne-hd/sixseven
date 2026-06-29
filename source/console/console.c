@@ -11,8 +11,6 @@ void console(void)
 		"time",
 		"stack",
 		"ascii",
-		"sixseven",
-		"67"
 	};
 	void (*commands_handler[])(void) = {
 		console_cmd_help,
@@ -21,8 +19,6 @@ void console(void)
 		console_cmd_time,
 		console_cmd_stack,
 		console_cmd_ascii,
-		console_cmd_sixseven,
-		console_cmd_sixseven
 	};
 	
 	const char *input;

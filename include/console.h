@@ -7,6 +7,7 @@
 void console(void);
 
 // Display
+extern u32 console_pos[2];
 void console_putchar(char c, u8 color);
 void console_putstr(const char *s, u8 color);
 void console_clear(void);
