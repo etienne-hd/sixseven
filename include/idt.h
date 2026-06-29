@@ -65,7 +65,7 @@ void idt_load(i32 ptr);
 void idt_common_handler(u32 isr);
 
 // callback
-typedef void (*t_isr_callback)(enum idt_event);
+typedef void (*t_isr_callback)(u32 value);
 
 void isr_clear(void);
 void isr_call(enum idt_event event);

@@ -1,3 +1,4 @@
+#include "cpu.h"
 #include "idt.h"
 #include "libc.h"
 
@@ -11,10 +12,18 @@ void isr_clear(void)
 
 void isr_call(enum idt_event event)
 {
+	u32 value;
+
+	switch (event)
+	{
+		case (IDT_IRQ_KEYBOARD): value = inb(0x60); break;
+		default: value = 0;
+	}
+
 	for (u32 i = 0; i < IDT_CALLBACK_MAX; i++)
 	{
 		if (callbacks[event][i])
-			callbacks[event][i](event);
+			callbacks[event][i](value);
 	}
 }
 
