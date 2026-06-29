@@ -1,5 +1,4 @@
 #include "device/keyboard/layout.h"
-#include "display/vga.h"
 #include "utils/queue.h"
 #include "cpu.h"
 #include "idt.h"

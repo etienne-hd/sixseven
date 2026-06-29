@@ -28,6 +28,6 @@ void console_cmd_shutdown(void);
 void console_cmd_time(void);
 void console_cmd_stack(void);
 void console_cmd_ascii(void);
-void console_cmd_sixseven(void);
+void console_cmd_listen_key(void);
 
 #endif

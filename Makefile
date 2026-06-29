@@ -26,6 +26,7 @@ C_SRCS := source/kernel.c \
 	source/console/command/time.c \
 	source/console/command/stack.c \
 	source/console/command/ascii.c \
+	source/console/command/listen_key.c \
 	source/utils/queue.c \
 	source/display/vga/screen.c \
 	source/display/vga/cursor.c \

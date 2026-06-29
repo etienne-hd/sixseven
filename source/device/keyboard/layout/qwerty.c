@@ -59,6 +59,8 @@ enum keyboard_keys layout_qwerty(u8 keycode, u8 *keymaps)
 		case 8: return (KEY_7); case 9: return (KEY_8);
 		case 10: return (KEY_9); case 11: return (KEY_0);
 
+		case 1: return (KEY_ESCAPE);
+
 		case 57: return (KEY_SPACE); case 14: return (KEY_BACKSPACE);
 		case 28: return (KEY_ENTER);
 
