@@ -1,18 +1,25 @@
 #ifndef CONSOLE_H
 # define CONSOLE_H
 # include "types.h"
+#include "utils/queue.h"
 
-# define INPUT_SIZE 255
 
 void console(void);
 
-// Display
+// display
 extern u32 console_pos[2];
 void console_putchar(char c, u8 color);
 void console_putstr(const char *s, u8 color);
 void console_clear(void);
 void console_prompt(void);
+
+// input
+# define INPUT_SIZE 255
+extern t_queue console_keyboard;
 const char *console_get_input(void);
+u8 console_keyboard_get(void);
+i8 console_keyboard_register(void);
+void console_keyboard_unregister(void);
 
 // Commands
 void console_cmd_help(void);

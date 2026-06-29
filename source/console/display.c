@@ -1,5 +1,5 @@
 #include "console.h"
-#include "device/keyboard/layout/qwerty.h"
+#include "device/keyboard/layout.h"
 #include "display/vga.h"
 #include "libc.h"
 

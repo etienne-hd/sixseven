@@ -18,6 +18,7 @@ C_SRCS := source/kernel.c \
 	source/timer.c \
 	source/console/console.c \
 	source/console/input.c \
+	source/console/keyboard.c \
 	source/console/display.c \
 	source/console/command/help.c \
 	source/console/command/clear.c \
@@ -32,6 +33,7 @@ C_SRCS := source/kernel.c \
 	source/idt/idt.c \
 	source/idt/handler.c \
 	source/idt/callback.c \
+	source/device/keyboard/layout/layout.c \
 	source/device/keyboard/layout/qwerty.c
 
 ASM_SRCS := source/boot.asm \

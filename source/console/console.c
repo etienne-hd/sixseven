@@ -20,9 +20,10 @@ void console(void)
 		console_cmd_stack,
 		console_cmd_ascii,
 	};
-	
 	const char *input;
 
+	if (console_keyboard_register())
+		return ;
 	console_clear();
 	while (1)
 	{

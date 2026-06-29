@@ -1,4 +1,3 @@
-#include "device/keyboard/keyboard.h"
 #include "gdt.h"
 #include "idt.h"
 #include "display/vga.h"
