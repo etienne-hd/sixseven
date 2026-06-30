@@ -1,26 +1,25 @@
 #include "device/keyboard/layout.h"
 #include "utils/queue.h"
-#include "cpu.h"
 #include "idt.h"
 
 t_queue console_keyboard;
 static u16 keyboard_callback_event_id = 0b10000000;
 static u8 keymaps[0b01111111];
-enum keyboard_keys (*console_layout)(u8, u8 *) = layout_qwerty;
+enum keyboard_keys (*console_layout)(u8, u8, u8 *) = layout_qwerty;
 
-static void console_keyboard_handler(enum idt_event event)
+static void console_keyboard_handler(u32 keycode)
 {
-	u8 keycode;
 	enum keyboard_keys key;
+	static enum keyboard_keys last_keycode;
 
-	keycode = inb(0x60);
 	keymaps[keycode & 0b01111111] = (keycode & 0b10000000) == 0;
 	if ((keycode & 0b10000000) == 0)
 	{
-		key = console_layout(keycode, keymaps);
+		key = console_layout(keycode, last_keycode, keymaps);
 		if (key)
 			queue_push(&console_keyboard, key);
 	}
+	last_keycode = keycode & 0b01111111;
 }
 
 i8 console_keyboard_register(void)

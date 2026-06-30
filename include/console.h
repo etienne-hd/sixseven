@@ -17,7 +17,7 @@ void console_show_header(void);
 // input
 # define INPUT_SIZE 255
 extern t_queue console_keyboard;
-extern enum keyboard_keys (*console_layout)(u8, u8 *);
+extern enum keyboard_keys (*console_layout)(u8, u8, u8 *);
 const char *console_get_input(void);
 u8 console_keyboard_get(void);
 i8 console_keyboard_register(void);

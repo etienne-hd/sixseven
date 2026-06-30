@@ -8,14 +8,18 @@
 static u8 is_running;
 static u8 esc_count;
 static u8 backspace_count;
+static u8 keymaps[0b01111111];
 
 static void keyboard_handler(u32 keycode)
 {
 	enum keyboard_keys key;
+	static enum keyboard_keys last_key;
 
+	key = console_layout(keycode & 0b01111111, last_key, keymaps);
+	last_key = keycode & 0b01111111;
+	keymaps[keycode & 0b01111111] = (keycode & 0b10000000) == 0;
 	if (keycode & 0b10000000)
 	{
-		key = console_layout(keycode & 0b01111111, 0);
 		esc_count = key == KEY_ESCAPE ? esc_count + 1 : 0;
 		backspace_count = key == KEY_BACKSPACE ? backspace_count + 1 : 0;
 		if (esc_count == 2)
@@ -39,6 +43,8 @@ static void keyboard_handler(u32 keycode)
 	console_putchar(26, VGA_PACK(VGA_CYAN, VGA_BLACK));
 	console_putchar(' ', 0);
 	console_putstr(itoa(keycode & 0b01111111), VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putchar(' ', 0);
+	console_putstr(keyboard_key_name[key], VGA_PACK(VGA_LIGHT_RED, VGA_WHITE));
 	console_putchar('\n', 0);
 }
 
@@ -52,6 +58,7 @@ void console_cmd_listen_key(void)
 		console_putstr("Cannot register callback.\n", VGA_PACK(VGA_LIGHT_RED, VGA_WHITE));
 		return ;
 	}
+	memset(keymaps, 0, sizeof(keymaps));
 	is_running = 1;
 	while (is_running)
 		cpu_hlt();
