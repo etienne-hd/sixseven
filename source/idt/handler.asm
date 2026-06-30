@@ -3,9 +3,16 @@ extern idt_common_handler
 %macro IRQ_STUB 2
 global irq%1_stub
 irq%1_stub:
-    push dword %2
+    pusha
+
+    push esp        ; struct registers *
+    push dword %2   ; numéro IRQ
+
     call idt_common_handler
-    add esp, 4
+
+    add esp, 8
+
+    popa
     iretd
 %endmacro
 
