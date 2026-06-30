@@ -27,6 +27,8 @@ C_SRCS := source/kernel.c \
 	source/console/command/stack.c \
 	source/console/command/ascii.c \
 	source/console/command/listen_key.c \
+	source/console/command/layout_qwerty.c \
+	source/console/command/layout_azerty.c \
 	source/utils/queue.c \
 	source/display/vga/screen.c \
 	source/display/vga/cursor.c \
@@ -35,7 +37,8 @@ C_SRCS := source/kernel.c \
 	source/idt/handler.c \
 	source/idt/callback.c \
 	source/device/keyboard/layout/layout.c \
-	source/device/keyboard/layout/qwerty.c
+	source/device/keyboard/layout/qwerty.c \
+	source/device/keyboard/layout/azerty.c
 
 ASM_SRCS := source/boot.asm \
 	source/cpu.asm \

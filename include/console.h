@@ -31,5 +31,7 @@ void console_cmd_time(void);
 void console_cmd_stack(void);
 void console_cmd_ascii(void);
 void console_cmd_listen_key(void);
+void console_cmd_layout_qwerty(void);
+void console_cmd_layout_azerty(void);
 
 #endif

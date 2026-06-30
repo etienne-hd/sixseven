@@ -11,7 +11,9 @@ void console(void)
 		"time",
 		"stack",
 		"ascii",
-		"listen_key"
+		"listen_key",
+		"layout qwerty",
+		"layout azerty",
 	};
 	void (*commands_handler[])(void) = {
 		console_cmd_help,
@@ -21,6 +23,8 @@ void console(void)
 		console_cmd_stack,
 		console_cmd_ascii,
 		console_cmd_listen_key,
+		console_cmd_layout_qwerty,
+		console_cmd_layout_azerty
 	};
 	const char *input;
 

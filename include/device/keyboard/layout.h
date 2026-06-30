@@ -69,5 +69,6 @@ u8 layout_translate(enum keyboard_keys key);
 
 // layout
 enum keyboard_keys layout_qwerty(u8 keycode, u8 last_keycode, u8 *keymaps);
+enum keyboard_keys layout_azerty(u8 keycode, u8 last_keycode, u8 *keymaps);
 
 #endif
