@@ -70,16 +70,16 @@ void console_cmd_listen_key(void)
 	u16 keyboard_event_id;
 	u16 timer_event_id;
 
-	keyboard_event_id = isr_register_callback(IDT_IRQ_KEYBOARD, keyboard_handler);
+	keyboard_event_id = irq_register_callback(IRQ_KEYBOARD, keyboard_handler);
 	if (!IDT_CALLBACK_VALID(keyboard_event_id))
 	{
 		console_putstr("Cannot register callback.\n", VGA_PACK(VGA_LIGHT_RED, VGA_WHITE));
 		return ;
 	}
-	timer_event_id = isr_register_callback(IDT_IRQ_SYSTEM_TIMER, timer_handler);
+	timer_event_id = irq_register_callback(IRQ_SYSTEM_TIMER, timer_handler);
 	if (!IDT_CALLBACK_VALID(timer_event_id))
 	{
-		isr_unregister_callback(keyboard_event_id);
+		irq_unregister_callback(keyboard_event_id);
 		console_putstr("Cannot register callback.\n", VGA_PACK(VGA_LIGHT_RED, VGA_WHITE));
 		return ;
 	}
@@ -90,6 +90,6 @@ void console_cmd_listen_key(void)
 	is_running = 1;
 	while (is_running)
 		cpu_hlt();
-	isr_unregister_callback(keyboard_event_id);
-	isr_unregister_callback(timer_event_id);
+	irq_unregister_callback(keyboard_event_id);
+	irq_unregister_callback(timer_event_id);
 }

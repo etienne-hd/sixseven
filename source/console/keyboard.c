@@ -24,7 +24,7 @@ static void console_keyboard_handler(u32 keycode)
 
 i8 console_keyboard_register(void)
 {
-	keyboard_callback_event_id = isr_register_callback(IDT_IRQ_KEYBOARD, console_keyboard_handler);
+	keyboard_callback_event_id = irq_register_callback(IRQ_KEYBOARD, console_keyboard_handler);
 	return (!(IDT_CALLBACK_VALID(keyboard_callback_event_id)));
 }
 
@@ -32,7 +32,7 @@ void console_keyboard_unregister(void)
 {
 	if (IDT_CALLBACK_VALID(keyboard_callback_event_id))
 	{
-		isr_unregister_callback(keyboard_callback_event_id);
+		irq_unregister_callback(keyboard_callback_event_id);
 		keyboard_callback_event_id = 0b1000000;
 	}
 }

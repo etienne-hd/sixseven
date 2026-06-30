@@ -24,7 +24,7 @@ i32 schedule(u32 ms, t_schedule_handler handler)
 		return (-1);
 	if (!IDT_CALLBACK_VALID(timer_event_id))
 	{
-		timer_event_id = isr_register_callback(IDT_IRQ_SYSTEM_TIMER, schedule_timer_handler);
+		timer_event_id = irq_register_callback(IRQ_SYSTEM_TIMER, schedule_timer_handler);
 		if (!IDT_CALLBACK_VALID(timer_event_id))
 			return (-1);
 	}

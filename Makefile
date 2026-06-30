@@ -17,6 +17,7 @@ LD_FLAGS := $(LIBC)
 C_SRCS := source/kernel.c \
 	source/timer.c \
 	source/scheduler.c \
+	source/register.c \
 	source/console/console.c \
 	source/console/input.c \
 	source/console/keyboard.c \
@@ -37,7 +38,7 @@ C_SRCS := source/kernel.c \
 	source/gdt/gdt.c \
 	source/idt/idt.c \
 	source/idt/handler.c \
-	source/idt/callback.c \
+	source/idt/irq.c \
 	source/device/keyboard/layout/layout.c \
 	source/device/keyboard/layout/qwerty.c \
 	source/device/keyboard/layout/azerty.c

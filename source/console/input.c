@@ -44,7 +44,7 @@ const char *console_get_input(void)
 	}
 
 loop_end:
-	isr_unregister_callback(event_id);
+	irq_unregister_callback(event_id);
 	input[i] = 0;
 	vga_disable_cursor();
 	return (input);

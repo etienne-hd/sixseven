@@ -7,7 +7,7 @@
 
 static void init_kernel_isr(void)
 {
-	isr_register_callback(IDT_IRQ_SYSTEM_TIMER, timer_handler);
+	irq_register_callback(IRQ_SYSTEM_TIMER, timer_handler);
 }
 
 static void test_scheduler(void)
