@@ -51,6 +51,7 @@ void kernel_panic(idt_event_t exception, registers_t *regs)
 	display_registers(regs);
 	display_stack(regs->esp);
 
+	register_clean(regs);
 
 	while (1) { cpu_hlt(); }
 }
