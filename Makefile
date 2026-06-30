@@ -18,6 +18,8 @@ C_SRCS := source/kernel.c \
 	source/timer.c \
 	source/scheduler.c \
 	source/register.c \
+	source/stack.c \
+	source/exception.c \
 	source/console/console.c \
 	source/console/input.c \
 	source/console/keyboard.c \
@@ -47,7 +49,8 @@ ASM_SRCS := source/boot.asm \
 	source/cpu.asm \
 	source/gdt/gdt.asm \
 	source/idt/idt.asm \
-	source/idt/handler.asm
+	source/idt/handler.asm \
+	source/console/command/divide_zero.asm
 
 # Include
 INCLUDES := include/ \

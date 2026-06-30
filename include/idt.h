@@ -62,6 +62,8 @@ typedef enum
 	IDT_SYSCALL							= 128
 } idt_event_t;
 
+extern const char *idt_event_name[];
+
 typedef enum
 {
 	IRQ_SYSTEM_TIMER					= 0,
