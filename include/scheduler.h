@@ -1,7 +1,7 @@
 #ifndef SCHEDULER_H
 # define SCHEDULER_H
 # include "types.h"
-# define MAX_SCHEDULE 32
+# define SCHEDULE_MAX 32
 
 typedef void (*t_schedule_handler)(void);
 typedef struct s_schedule
@@ -10,7 +10,7 @@ typedef struct s_schedule
 	u32					tick;
 } t_schedule;
 
-extern t_schedule schedules[MAX_SCHEDULE];
+extern t_schedule schedules[SCHEDULE_MAX];
 extern u32 scheduler_tick;
 
 i32 schedule(u32 ms, t_schedule_handler handler);

@@ -1,15 +1,14 @@
 #include "scheduler.h"
-#include "display/vga.h"
 #include "idt.h"
 
-t_schedule schedules[MAX_SCHEDULE];
+t_schedule schedules[SCHEDULE_MAX];
 u32 scheduler_tick;
 static u32 timer_event_id = 0b10000000;
 
 static void schedule_timer_handler(u32 _)
 {
 	scheduler_tick++;
-	for (u32 i = 0; i < MAX_SCHEDULE; i++)
+	for (u32 i = 0; i < SCHEDULE_MAX; i++)
 	{
 		if (schedules[i].handler && scheduler_tick >= schedules[i].tick)
 		{
@@ -29,7 +28,7 @@ i32 schedule(u32 ms, t_schedule_handler handler)
 		if (!IDT_CALLBACK_VALID(timer_event_id))
 			return (-1);
 	}
-	for (u32 i = 0; i < MAX_SCHEDULE; i++)
+	for (u32 i = 0; i < SCHEDULE_MAX; i++)
 	{
 		if (schedules[i].handler == 0)
 		{
@@ -43,7 +42,7 @@ i32 schedule(u32 ms, t_schedule_handler handler)
 
 void schedule_cancel(i32 schedule_id)
 {
-	if (schedule_id < 0 || schedule_id >= MAX_SCHEDULE)
+	if (schedule_id < 0 || schedule_id >= SCHEDULE_MAX)
 		return ;
 	schedules[schedule_id].handler = 0;
 }
