@@ -48,6 +48,15 @@ static void keyboard_handler(u32 keycode)
 	console_putchar('\n', 0);
 }
 
+static void listen_key_help(void)
+{
+	console_putstr("PRESS TWICE\n", VGA_PACK(VGA_GREEN, VGA_BLACK));
+	console_putstr(keyboard_key_name[KEY_BACKSPACE], VGA_PACK(VGA_LIGHT_RED, VGA_BLACK));
+	console_putstr(": clear screen\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr(keyboard_key_name[KEY_ESCAPE], VGA_PACK(VGA_LIGHT_RED, VGA_BLACK));
+	console_putstr(": quit\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
+}
+
 void console_cmd_listen_key(void)
 {
 	u16 event_id;
@@ -58,6 +67,7 @@ void console_cmd_listen_key(void)
 		console_putstr("Cannot register callback.\n", VGA_PACK(VGA_LIGHT_RED, VGA_WHITE));
 		return ;
 	}
+	listen_key_help();
 	memset(keymaps, 0, sizeof(keymaps));
 	is_running = 1;
 	while (is_running)
