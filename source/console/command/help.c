@@ -12,5 +12,9 @@ void console_cmd_help(void)
 	console_putstr("time", VGA_PACK(VGA_BLACK, VGA_WHITE));
 	console_putstr(" : show timer value (tick, second(s) and more)\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
 	console_putstr("ascii", VGA_PACK(VGA_BLACK, VGA_WHITE));
-	console_putstr(" : show ascii", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr(" : show ascii\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr("listen_key", VGA_PACK(VGA_BLACK, VGA_WHITE));
+	console_putstr(" : debug keyboard raw keycode\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr("layout [layout]", VGA_PACK(VGA_BLACK, VGA_WHITE));
+	console_putstr(" : change keyboard layout\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
 }
