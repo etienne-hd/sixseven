@@ -16,5 +16,5 @@ inline u32 timer_get_seconds(void)
 
 inline u32 timer_get_milliseconds(void)
 {
-	return (tick / 0.182065);
+	return (tick / 0.0182065);
 }

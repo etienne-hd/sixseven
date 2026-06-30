@@ -21,7 +21,7 @@ static void keyboard_handler(u32 keycode)
 	enum keyboard_keys key;
 	static enum keyboard_keys last_key;
 
-	console_putstr(itoa(listen_key_tick / 0.182065), VGA_PACK(VGA_CYAN, VGA_BLACK));
+	console_putstr(itoa(listen_key_tick / 0.0182065), VGA_PACK(VGA_CYAN, VGA_BLACK));
 	console_putstr(": ", VGA_PACK(VGA_CYAN, VGA_BLACK));
 	key = console_layout(keycode & 0b01111111, last_key, keymaps);
 	last_key = keycode & 0b01111111;
