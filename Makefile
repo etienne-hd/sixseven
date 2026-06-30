@@ -16,6 +16,7 @@ LD_FLAGS := $(LIBC)
 # Source
 C_SRCS := source/kernel.c \
 	source/timer.c \
+	source/scheduler.c \
 	source/console/console.c \
 	source/console/input.c \
 	source/console/keyboard.c \
