@@ -46,15 +46,22 @@ static void initialize_pic(void)
     outb(0xA1, 0xFF);
 }
 
-extern void irq0_stub(void);
-extern void irq1_stub(void);
+extern void idt0_stub(void);
+extern void idt32_stub(void);
+extern void idt33_stub(void);
 
 void idt_init(void)
 {
 	irq_clear();
 	initialize_idt_pointer();
-	load_idt_entry(IDT_SYSTEM_TIMER, (i32)irq0_stub, 0x08, 0x8E);
-	load_idt_entry(IDT_KEYBOARD, (i32)irq1_stub, 0x08, 0x8E);
+
+	// Exception
+	load_idt_entry(IDT_DIVIDE_ERROR, (i32)idt0_stub, 0x08, 0x8E);
+	
+	// IRQ
+	load_idt_entry(IDT_SYSTEM_TIMER, (i32)idt32_stub, 0x08, 0x8E);
+	load_idt_entry(IDT_KEYBOARD, (i32)idt33_stub, 0x08, 0x8E);
+
 	idt_load((i32)&idtr);
 	initialize_pic();
 	cpu_sti();
