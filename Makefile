@@ -43,14 +43,17 @@ C_SRCS := source/kernel.c \
 	source/idt/irq.c \
 	source/device/keyboard/layout/layout.c \
 	source/device/keyboard/layout/qwerty.c \
-	source/device/keyboard/layout/azerty.c
+	source/device/keyboard/layout/azerty.c \
+	source/syscall/handler.c \
+	source/syscall/hello_world.c
 
 ASM_SRCS := source/boot.asm \
 	source/cpu.asm \
 	source/gdt/gdt.asm \
 	source/idt/idt.asm \
 	source/idt/handler.asm \
-	source/console/command/divide_zero.asm
+	source/console/command/divide_zero.asm \
+	source/console/command/syscall.asm
 
 # Include
 INCLUDES := include/ \
