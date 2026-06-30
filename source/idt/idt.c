@@ -73,6 +73,37 @@ static void initialize_pic(void)
 }
 
 extern void idt0_stub(void);
+extern void idt1_stub(void);
+extern void idt2_stub(void);
+extern void idt3_stub(void);
+extern void idt4_stub(void);
+extern void idt5_stub(void);
+extern void idt6_stub(void);
+extern void idt7_stub(void);
+extern void idt8_stub(void);
+extern void idt9_stub(void);
+extern void idt10_stub(void);
+extern void idt11_stub(void);
+extern void idt12_stub(void);
+extern void idt13_stub(void);
+extern void idt14_stub(void);
+extern void idt15_stub(void);
+extern void idt16_stub(void);
+extern void idt17_stub(void);
+extern void idt18_stub(void);
+extern void idt19_stub(void);
+extern void idt20_stub(void);
+extern void idt21_stub(void);
+extern void idt22_stub(void);
+extern void idt23_stub(void);
+extern void idt24_stub(void);
+extern void idt25_stub(void);
+extern void idt26_stub(void);
+extern void idt27_stub(void);
+extern void idt28_stub(void);
+extern void idt29_stub(void);
+extern void idt30_stub(void);
+extern void idt31_stub(void);
 extern void idt32_stub(void);
 extern void idt33_stub(void);
 
@@ -82,11 +113,42 @@ void idt_init(void)
 	initialize_idt_pointer();
 
 	// Exception
-	load_idt_entry(IDT_DIVIDE_ERROR, (i32)idt0_stub, 0x08, 0x8E);
+	load_idt_entry(0,  (i32)idt0_stub,  0x08, 0x8E);
+	load_idt_entry(1,  (i32)idt1_stub,  0x08, 0x8E);
+	load_idt_entry(2,  (i32)idt2_stub,  0x08, 0x8E);
+	load_idt_entry(3,  (i32)idt3_stub,  0x08, 0x8E);
+	load_idt_entry(4,  (i32)idt4_stub,  0x08, 0x8E);
+	load_idt_entry(5,  (i32)idt5_stub,  0x08, 0x8E);
+	load_idt_entry(6,  (i32)idt6_stub,  0x08, 0x8E);
+	load_idt_entry(7,  (i32)idt7_stub,  0x08, 0x8E);
+	load_idt_entry(8,  (i32)idt8_stub,  0x08, 0x8E);
+	load_idt_entry(9,  (i32)idt9_stub,  0x08, 0x8E);
+	load_idt_entry(10, (i32)idt10_stub, 0x08, 0x8E);
+	load_idt_entry(11, (i32)idt11_stub, 0x08, 0x8E);
+	load_idt_entry(12, (i32)idt12_stub, 0x08, 0x8E);
+	load_idt_entry(13, (i32)idt13_stub, 0x08, 0x8E);
+	load_idt_entry(14, (i32)idt14_stub, 0x08, 0x8E);
+	load_idt_entry(15, (i32)idt15_stub, 0x08, 0x8E);
+	load_idt_entry(16, (i32)idt16_stub, 0x08, 0x8E);
+	load_idt_entry(17, (i32)idt17_stub, 0x08, 0x8E);
+	load_idt_entry(18, (i32)idt18_stub, 0x08, 0x8E);
+	load_idt_entry(19, (i32)idt19_stub, 0x08, 0x8E);
+	load_idt_entry(20, (i32)idt20_stub, 0x08, 0x8E);
+	load_idt_entry(21, (i32)idt21_stub, 0x08, 0x8E);
+	load_idt_entry(22, (i32)idt22_stub, 0x08, 0x8E);
+	load_idt_entry(23, (i32)idt23_stub, 0x08, 0x8E);
+	load_idt_entry(24, (i32)idt24_stub, 0x08, 0x8E);
+	load_idt_entry(25, (i32)idt25_stub, 0x08, 0x8E);
+	load_idt_entry(26, (i32)idt26_stub, 0x08, 0x8E);
+	load_idt_entry(27, (i32)idt27_stub, 0x08, 0x8E);
+	load_idt_entry(28, (i32)idt28_stub, 0x08, 0x8E);
+	load_idt_entry(29, (i32)idt29_stub, 0x08, 0x8E);
+	load_idt_entry(30, (i32)idt30_stub, 0x08, 0x8E);
+	load_idt_entry(31, (i32)idt31_stub, 0x08, 0x8E);
 	
 	// IRQ
-	load_idt_entry(IDT_SYSTEM_TIMER, (i32)idt32_stub, 0x08, 0x8E);
-	load_idt_entry(IDT_KEYBOARD, (i32)idt33_stub, 0x08, 0x8E);
+	load_idt_entry(32, (i32)idt32_stub, 0x08, 0x8E);
+	load_idt_entry(33, (i32)idt33_stub, 0x08, 0x8E);
 
 	idt_load((i32)&idtr);
 	initialize_pic();
