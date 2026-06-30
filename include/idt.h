@@ -10,7 +10,7 @@
 # define IDT_CALLBACK_INDEX(event_id) (event_id & 0b01111111)
 # define IDT_CALLBACK_VALID(event_id) ((event_id & 0b10000000) == 0)
 # define IDT_CALLBACK_MAX 16
-# define IDT_SIZE 128
+# define IDT_SIZE 255
 
 struct idt_entry
 {

@@ -104,8 +104,11 @@ extern void idt28_stub(void);
 extern void idt29_stub(void);
 extern void idt30_stub(void);
 extern void idt31_stub(void);
+
 extern void idt32_stub(void);
 extern void idt33_stub(void);
+
+extern void idt128_stub(void);
 
 void idt_init(void)
 {
@@ -149,6 +152,9 @@ void idt_init(void)
 	// IRQ
 	load_idt_entry(32, (i32)idt32_stub, 0x08, 0x8E);
 	load_idt_entry(33, (i32)idt33_stub, 0x08, 0x8E);
+
+	// SYSCALL
+	load_idt_entry(128, (i32)idt128_stub, 0x08, 0xEE);
 
 	idt_load((i32)&idtr);
 	initialize_pic();

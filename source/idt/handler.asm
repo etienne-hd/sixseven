@@ -52,3 +52,6 @@ IDT_STUB 31
 ; IRQ
 IDT_STUB 32 ; timer
 IDT_STUB 33 ; keyboard
+
+; SYSCALL
+IDT_STUB 128
