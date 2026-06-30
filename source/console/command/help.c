@@ -17,4 +17,6 @@ void console_cmd_help(void)
 	console_putstr(" : debug keyboard raw keycode\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
 	console_putstr("layout [layout]", VGA_PACK(VGA_BLACK, VGA_WHITE));
 	console_putstr(" : change keyboard layout\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
+	console_putstr("scheduler", VGA_PACK(VGA_BLACK, VGA_WHITE));
+	console_putstr(" : show scheduled task\n", VGA_PACK(VGA_WHITE, VGA_BLACK));
 }
