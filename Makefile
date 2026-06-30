@@ -30,6 +30,7 @@ C_SRCS := source/kernel.c \
 	source/console/command/listen_key.c \
 	source/console/command/layout_qwerty.c \
 	source/console/command/layout_azerty.c \
+	source/console/command/scheduler.c \
 	source/utils/queue.c \
 	source/display/vga/screen.c \
 	source/display/vga/cursor.c \
