@@ -2,21 +2,21 @@
 #include "idt.h"
 #include "libc.h"
 
-static t_isr_callback callbacks[IDT_SIZE][IDT_CALLBACK_MAX];
+static irq_callback_t callbacks[16][IDT_CALLBACK_MAX];
 
-void isr_clear(void)
+void irq_clear(void)
 {
-	for (u32 i = 0; i < IDT_SIZE; i++)
-		memset(callbacks[i], 0, sizeof(t_isr_callback));
+	for (u32 i = 0; i < 16; i++)
+		memset(callbacks[i], 0, sizeof(irq_callback_t));
 }
 
-void isr_call(enum idt_event event)
+void irq_call(irq_event_t event)
 {
 	u32 value;
 
 	switch (event)
 	{
-		case (IDT_IRQ_KEYBOARD): value = inb(0x60); break;
+		case (IRQ_KEYBOARD): value = inb(0x60); break;
 		default: value = 0;
 	}
 
@@ -27,7 +27,7 @@ void isr_call(enum idt_event event)
 	}
 }
 
-u16 isr_register_callback(enum idt_event event, t_isr_callback callback)
+u16 irq_register_callback(irq_event_t event, irq_callback_t callback)
 {
 	for (u32 i = 0; i < IDT_CALLBACK_MAX; i++)
 	{
@@ -40,7 +40,7 @@ u16 isr_register_callback(enum idt_event event, t_isr_callback callback)
 	return (0b10000000);
 }
 
-void isr_unregister_callback(u16 event_id)
+void irq_unregister_callback(u16 event_id)
 {
 	u8 event = IDT_CALLBACK_TYPE(event_id);
 	u8 index = IDT_CALLBACK_INDEX(event_id);
