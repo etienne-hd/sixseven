@@ -20,7 +20,10 @@ void kmain(void)
 	gdt_init();
 	idt_init();
 	init_kernel_isr();
+
+	// TMP FOR EVALUATION
 	schedule(10000, test_scheduler);
+
 	vga_disable_cursor();
 	vga_clear();
 	console();
