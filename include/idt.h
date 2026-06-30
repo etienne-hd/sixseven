@@ -1,6 +1,7 @@
 #ifndef IDT_H
 # define IDT_H
 # include "types.h"
+# include "register.h"
 
 // [event id]  [error] [index]
 // [xxxx xxxx] [x]     [xxx xxxx]
@@ -26,7 +27,7 @@ struct idtr
 	i32 base;
 } __attribute__((packed));
 
-enum idt_event
+typedef enum
 {
 	IDT_DIVIDE_ERROR					= 0,
 	IDT_DEBUG_EXCEPTION					= 1,
@@ -55,21 +56,30 @@ enum idt_event
 	IDT_VMM_COMMUNICATION_EXCEPTION		= 29,
 	IDT_SECURITY_EXCEPTION				= 30,
 	// 31 : Reserved for future use as CPU exception vector
-	IDT_IRQ_SYSTEM_TIMER				= 32,
-	IDT_IRQ_KEYBOARD					= 33
-};
+	IDT_SYSTEM_TIMER					= 32,
+	IDT_KEYBOARD						= 33,
+
+	IDT_SYSCALL							= 128
+} idt_event_t;
+
+typedef enum
+{
+	IRQ_SYSTEM_TIMER					= 0,
+	IRQ_KEYBOARD						= 1
+} irq_event_t;
 
 void idt_init(void);
 void idt_load(i32 ptr);
 
-void idt_common_handler(u32 isr);
+void idt_common_handler(idt_event_t event, registers_t *regs);
 
 // callback
-typedef void (*t_isr_callback)(u32 value);
+typedef void (*irq_callback_t)(u32 value);
 
-void isr_clear(void);
-void isr_call(enum idt_event event);
-u16 isr_register_callback(enum idt_event event, t_isr_callback callback);
-void isr_unregister_callback(u16 event_id);
+// IRQ
+void irq_clear(void);
+void irq_call(irq_event_t event);
+u16 irq_register_callback(irq_event_t event, irq_callback_t callback);
+void irq_unregister_callback(u16 event_id);
 
 #endif
