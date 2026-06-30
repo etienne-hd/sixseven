@@ -34,5 +34,6 @@ void console_cmd_listen_key(void);
 void console_cmd_layout_qwerty(void);
 void console_cmd_layout_azerty(void);
 void console_cmd_scheduler(void);
+void console_cmd_divide_zero(void);
 
 #endif

@@ -14,7 +14,8 @@ void console(void)
 		"listen_key",
 		"layout qwerty",
 		"layout azerty",
-		"scheduler"
+		"scheduler",
+		"divide_zero"
 	};
 	void (*commands_handler[])(void) = {
 		console_cmd_help,
@@ -26,7 +27,8 @@ void console(void)
 		console_cmd_listen_key,
 		console_cmd_layout_qwerty,
 		console_cmd_layout_azerty,
-		console_cmd_scheduler
+		console_cmd_scheduler,
+		console_cmd_divide_zero
 	};
 	const char *input;
 
