@@ -3,7 +3,7 @@
 # include "types.h"
 # define VGA_WIDTH 80
 # define VGA_HEIGHT 25
-# define VGA_POS(x, y) (y * VGA_WIDTH + x)
+# define VGA_POS(x, y) ((y) * VGA_WIDTH + (x))
 # define VGA_PACK(fg, bg) (((bg & 0x0F) << 4) | (fg & 0x0F))
 
 // Color
