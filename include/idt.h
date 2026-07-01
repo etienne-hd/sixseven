@@ -10,7 +10,7 @@
 # define IDT_CALLBACK_INDEX(event_id) (event_id & 0b01111111)
 # define IDT_CALLBACK_VALID(event_id) ((event_id & 0b10000000) == 0)
 # define IDT_CALLBACK_MAX 16
-# define IDT_SIZE 255
+# define IDT_SIZE 127
 
 struct idt_entry
 {
@@ -59,7 +59,7 @@ typedef enum
 	IDT_SYSTEM_TIMER					= 32,
 	IDT_KEYBOARD						= 33,
 
-	IDT_SYSCALL							= 128
+	IDT_SYSCALL							= 48
 } idt_event_t;
 
 extern const char *idt_event_name[];

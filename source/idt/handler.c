@@ -9,10 +9,10 @@ void idt_common_handler(idt_event_t event, registers_t *regs)
 	if (event <= 31)
 		kernel_panic(event, regs);
 	// IRQ
-	if (event <= 48)
+	if (event < 48)
 		irq_call((irq_event_t)event - 32);
 	// Syscall
-	else if (event == 128)
+	else if (event == 48)
 		syscall_handler(regs);
 	outb(0x20, 0x20); // EOI
 }

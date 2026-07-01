@@ -54,4 +54,4 @@ IDT_STUB 32 ; timer
 IDT_STUB 33 ; keyboard
 
 ; SYSCALL
-IDT_STUB 128
+IDT_STUB 48
