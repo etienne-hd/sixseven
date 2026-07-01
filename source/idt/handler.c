@@ -12,7 +12,7 @@ void idt_common_handler(idt_event_t event, registers_t *regs)
 	if (event < 48)
 		irq_call((irq_event_t)event - 32);
 	// Syscall
-	else if (event == 48)
+	else if (event == IDT_SYSCALL)
 		syscall_handler(regs);
 	outb(0x20, 0x20); // EOI
 }
