@@ -18,3 +18,9 @@ void vga_clear(void)
 {
 	memset(VGA_BUFFER, 0, VGA_WIDTH * VGA_HEIGHT * 2);
 }
+
+void	vga_fill(char c, u8 color)
+{
+	for (i32 i = 0; i < VGA_WIDTH * VGA_HEIGHT; i++)
+		VGA_BUFFER[i] = color << 8 | c;
+}

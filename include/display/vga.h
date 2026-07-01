@@ -30,6 +30,7 @@ extern u16 *VGA_BUFFER;
 void vga_put_char(char c, u8 color, i32 position);
 void vga_put_string(const char *string, u8 color, i32 position);
 void vga_clear(void);
+void	vga_fill(char c, u8 color);
 
 // Cursor
 void vga_set_cursor(i32 position);
