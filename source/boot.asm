@@ -20,6 +20,8 @@ _start:
     cli
     mov esp, stack_space + 65536
 
+    push ebx        ; multiboot info pointer
+    push eax        ; multiboot magic
     call kmain
 
 kernel_loop:

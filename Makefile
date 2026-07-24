@@ -45,7 +45,8 @@ C_SRCS := source/kernel.c \
 	source/device/keyboard/layout/qwerty.c \
 	source/device/keyboard/layout/azerty.c \
 	source/syscall/handler.c \
-	source/syscall/hello_world.c
+	source/syscall/hello_world.c\
+	source/memory/phys.c\
 
 ASM_SRCS := source/boot.asm \
 	source/cpu.asm \
