@@ -48,7 +48,7 @@ static void display_stack(u32 esp)
 	}
 }
 
-void kernel_panic(idt_event_t exception, registers_t *regs)
+void kernel_panic(idt_event_t exception, registers_t *regs, u32 error_code)
 {
 	vga_fill(' ', VGA_PACK(VGA_WHITE, VGA_BLUE));
 
@@ -57,13 +57,15 @@ void kernel_panic(idt_event_t exception, registers_t *regs)
 	#define REASON_STR "REASON: " 
 
 	u32	prefix_len = strlen(REASON_STR);
-	u32	name_len = strlen(idt_event_name[exception]);
+	u32	name_len = strlen(idt_event_name[exception]) + 1 + strlen(itoa(error_code));
 	u32	total_len = prefix_len + name_len;
 
 	u32	x = (VGA_WIDTH - total_len) / 2;
 
 	vga_put_string(REASON_STR, VGA_PACK(VGA_WHITE, VGA_BLUE), VGA_POS(x, 3));
 	vga_put_string(idt_event_name[exception], VGA_PACK(VGA_WHITE, VGA_BLUE), VGA_POS(x + prefix_len, 3));
+	vga_put_char(' ', VGA_PACK(VGA_WHITE, VGA_BLUE), VGA_POS(x + prefix_len + strlen(idt_event_name[exception]), 3));
+	vga_put_string(itoa(error_code), VGA_PACK(VGA_WHITE, VGA_BLUE), VGA_POS(x + prefix_len + strlen(idt_event_name[exception]) + 1, 3));
 
 	display_registers(regs);
 	display_stack(regs->esp);

@@ -73,7 +73,7 @@ typedef enum
 void idt_init(void);
 void idt_load(i32 ptr);
 
-void idt_common_handler(idt_event_t event, registers_t *regs);
+void idt_common_handler(idt_event_t event, registers_t *regs, u32 error_code);
 
 // callback
 typedef void (*irq_callback_t)(u32 value);
