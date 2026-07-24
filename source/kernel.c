@@ -1,5 +1,6 @@
 #include "gdt.h"
 #include "idt.h"
+#include "mman.h"
 #include "display/vga.h"
 #include "console.h"
 #include "scheduler.h"
@@ -23,6 +24,7 @@ void kmain(u32 mb_magic, struct multiboot_info *mbi)
 	if (mb_magic == MULTIBOOT_BOOTLOADER_MAGIC)
 		mb_info = mbi;
 
+	phys_init();
 	gdt_init();
 	idt_init();
 	init_kernel_isr();
